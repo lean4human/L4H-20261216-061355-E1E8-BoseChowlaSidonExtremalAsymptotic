@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-061355-E1E8-BoseChowlaSidonExtremalAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "84379f6f71b321ee0ae61d6d2fb347366bd747f7e2f4cbd80f9776551033d866",
+      "source": {
+        "revision": "2dc3e5f6305f1a07f47983eaeaae146fb5d7a454",
+        "path": "README.md",
+        "sha256": "e685fd86847cf79806f213af5935a29ec09b7d834ccdd2ecb32688f6f6bbf058",
+        "authors": [
+          "R. C. Bose",
+          "S. Chowla"
+        ],
+        "locator": "Section 4, printed p. 147, equations (4.7)–(4.8) and the intervening conjecture.",
+        "prior_credit": "Bose and Chowla proved the lower bound for every fixed order. Erdős and Turán and the constructions of Singer and Chowla settle the order-two case."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every fixed integer $r\\ge2$, $\\displaystyle\\lim_{N\\to\\infty}\\frac{F_r(N)}{N^{1/r}}=1$?",
+          "title": "Bose–Chowla conjecture on the maximum size of higher-order Sidon sets",
+          "value": "Determines the leading constant for each fixed order of additive uniqueness."
+        },
+        "zh": {
+          "statement": "对每个固定整数 $r\\ge2$，是否有 $\\displaystyle\\lim_{N\\to\\infty}\\frac{F_r(N)}{N^{1/r}}=1$？",
+          "title": "Bose–Chowla 关于高阶 Sidon 集最大基数的猜想",
+          "value": "确定每个固定阶数的加法唯一性极值问题的首项常数。"
+        }
+      }
+    }
+  }
 }
