@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "二阶包含在命题内并有已知证明，零阶和一阶都被 r ≥ 2 排除。",
+      "clause": "fixed-order",
+      "conclusion": "全称命题覆盖式（4.8）明列的所有阶数，包括二阶及尚需一般论证的较高阶。",
+      "definitions": "阶数 r 表示每个允许重复的和的加数总数，代码由两个多重集的基数约束落实。",
+      "dependencies": "阶数只依赖自然数及其通常次序，构造所需的素数或素数幂无需作为猜想前提。",
+      "hypotheses": "两种正文均要求整数 r 至少为二，Lean 的自然数域配合 r ≥ 2 覆盖同一范围。",
+      "nonvacuity": "r 可取 2、3、4 及任意更大的自然数，阶数条件有无限多个实例。",
+      "quantifiers": "对每个自然数阶 r 分别断言一个以 N 为变量的渐近等价，先量化 r 再取极限。",
+      "scope_and_credit": "第 147 页明确对 r ≥ 3 猜测式（4.7），并对 r ≥ 2 写出等价的完整结论（4.8）。第 144 页式（3.0）把二阶渐近上界归给 Erdős 与 Turán，式（3.1）把二阶极限猜想归给两人，式（3.2）及随后的文字把证明归给 Chowla。该页明说 Chowla 使用第 1 节两个推论，第 141 页把它们分别溯源到 Singer 的射影差集和 Bose 的仿射构造。管理回读的第三条引文是这一特例的背景。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 等于一时闭区间恰有元素 1，N 等于零时闭区间为空，且这一额外初值不改变极限。",
+      "clause": "finite-interval",
+      "conclusion": "每个进入后续加法检验的对象都是该区间的有限子集，全集和空集均被枚举。",
+      "definitions": "由自然数类型的 N 确定 Icc 1 N，元素是从 1 到 N 的整数，两端均包含。",
+      "dependencies": "候选范围取自 Mathlib 的有限闭区间和幂集，区间成员资格等同于同时满足两个端点约束。",
+      "hypotheses": "双语假设以正整数 N 表述极值定义，Lean 在自然数上全定义并用 atTop 忽略有限初段。",
+      "nonvacuity": "任意正整数 N 时都有正基数候选 {1}，例如 N 等于一时它就是整个区间。",
+      "quantifiers": "每个自然数 N 对应一个有限候选集族，幂集枚举其闭区间中所有子集。",
+      "scope_and_credit": "第 144 页定义上界为 x 的递增整数序列，第 145 页式（3.4）从 1 开始构造。正整数区间也与 Green 第 365 页和 White 第 108 页的标准定义一致。由于可行元素为整数，实数 y 的极值等于取 y 的整数部分时的极值，且两个归一化因子之比随 y 趋于无穷而趋于一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 A={1,2,3} 的二阶情形，1+3=2+2 确实触发失败，因为两个多重集不同。",
+      "clause": "allowed-summands",
+      "conclusion": "当两个和的值相同，代码要求两多重集相等，这与两组加数只差排列等价。",
+      "definitions": "多重集保留每个加数出现的次数并忽略排列，Multiset.sum 按出现次数求和。",
+      "dependencies": "只需 Mathlib 的多重集成员、基数、求和与相等定义，所比较的是自然数普通和。",
+      "hypotheses": "两个多重集均恰有 r 项且每项属于同一个候选 A，允许同一元素出现多次。",
+      "nonvacuity": "任意正阶下，单元素候选的 r 项和存在且唯一，含重复项的条件确实适用。",
+      "quantifiers": "对任意两个自然数多重集分别检查基数和成员条件，然后比较它们各自的总和。",
+      "scope_and_credit": "第 144 页定义要求 i₁ ≤ i₂ ≤ ⋯ ≤ iᵣ，第 142 页例 1 又写明 repetitions allowed。Green 和 White 对重数参数取一时同样把仅差排列的表示归并。第四条引文是 Erdős 1961 年印刷第 227 页式（I.10.4），记载 R. C. Bose 提出的三阶特例。站内埃尔德什问题系列收录该脉络，冻结范围由 Bose 与 Chowla 的一般猜想决定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 为零时最大基数为零，N 为一时最大基数为一。正整数区间的初值符合题意。",
+      "clause": "extremal-maximum",
+      "conclusion": "自然数上的有限 sup 等于已达到的最大基数，具体给出第 144 页所定义的极值函数。",
+      "definitions": "candidates 是从区间幂集中按唯一和条件筛出的集合族，card 计算每个候选的基数。",
+      "dependencies": "取极值的实现仅用 Mathlib 的 Finset.sup 与 card。文件声明定义思路改编自固定提交的 Erdos241.f。",
+      "hypotheses": "筛选族有限，且对目标范围 r ≥ 2，空集总满足唯一和条件，因而族总非空。",
+      "nonvacuity": "正整数 N 时单元素候选给出下界一，有限区间又给出上界 N，因此极值有实际内容。",
+      "quantifiers": "对每个 N 和 r 的全部合格候选同时取基数上确界，有限族必有候选达到最大值。",
+      "scope_and_credit": "管理回读第二条引文支持普遍下界。第 145 页定理 3(i) 为素数幂 m 给出至少 m+1 项的构造，第 146 至 147 页式（4.0）至（4.6）与定理 4 给出每个固定阶的归一化下极限至少为一。这一部分属于 Bose 与 Chowla 的证明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 等于零时参照函数的初值不会影响 atTop。原文实数 y 与自然数 N 两种索引得出同一极限。",
+      "clause": "normalized-limit",
+      "conclusion": "渐近等价表示差值除以参照函数趋于零，故恰等价于冻结双语题面所写的商趋于一。",
+      "definitions": "把最大基数转成实数并和实幂 N^(1/r) 比较，指数中的倒数在实数中求值。",
+      "dependencies": "使用 Mathlib 的渐近等价、atTop 与实数幂。第 147 页定理 4 使式（4.7）的普遍上界和式（4.8）的完整极限互相推出。",
+      "hypotheses": "r 至少为二且 N 最终至少为一，所以参照函数 N^(1/r) 最终严格为正。",
+      "nonvacuity": "对每个固定 r，参照函数随 N 趋于无穷，商的极限一约束了有实际增长的最大基数。",
+      "quantifiers": "每个固定 r 都沿自然数滤子 atTop 取极限，渐近精度可以依赖该固定的 r。",
+      "scope_and_credit": "第五条引文是 Green 第 377 页定理 15 与第 378 页定理 17，四阶和三阶的上极限常数分别为 7^(1/4) 与 (7/2)^(1/3)。第六条是 White 第 109 页定理 1.1 和第 110 页推论 1.2，取重数一给出更低的三阶约 1.51546、四阶约 1.62430，均严格大于一。两条是部分上界的背景资料。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2afd30dcd16fb4b4acc7a0fe95ced02dfca87d8a1f11631044202734cdac8a6b",
+  "repository": "lean4human/L4H-20261216-061355-E1E8-BoseChowlaSidonExtremalAsymptotic",
+  "reviewer_operation": "site-review-EOTtqpHo1mKkKhgeqZszI1uVyvcaosB7xNudaIH4KZM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Bose 与 Chowla 的期刊扫描给出定义（印刷第 144 页）、重复约定（第 142 页例 1）、固定阶下界（第 145 至 147 页）及明确的完整极限式（第 147 页式（4.8））。原文关键句为 “We may conjecture that (4.7) remains true for r ≥ 3, though we gather from conversations with Professor Erdős that this is still unproved.” 定理 4 给出下极限至少一，二阶上界已证，故一般上界猜想和冻结的全阶极限可以互推。一条 original-conjecture 引文保存 Bose 与 Chowla 的署名和来源年份 1962，Crossref 载 1962 年 12 月，期卷标注 1962/63。其余五条分别支撑构造下界、二阶证明史、三阶前身及 Green 和 White 的部分上界，均保留普通背景角色。Green 的 DOI 为 10.4064/aa100-4-6，White 的 DOI 为 10.4153/S0008439523000565，管理回读分别给出出版方 PDF 第 13 页及可直达推论的出版方全文锚点。加法组合学、加法数论、论文、猜想及埃尔德什问题的双语键值与站内标签回读一致。",
+  "source_digest": "f39620d3699d7a16530bb2b6b2b884f812a53f85bbeb8d71e072909b56c8bade",
+  "target_id": "proposition"
+}
