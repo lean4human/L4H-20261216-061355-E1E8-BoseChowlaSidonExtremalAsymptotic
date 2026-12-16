@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every fixed integer $r\\ge2$",
+      "id": "fixed-order",
+      "lean_fragment": "∀ r : ℕ, r ≥ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a positive integer $N$, take $A\\subseteq\\{1,\\ldots,N\\}$",
+      "id": "finite-interval",
+      "lean_fragment": "(Icc 1 N).powerset.filter (fun A ↦",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Any two sums of exactly $r$ elements of $A$ with the same value must have the same multiset of summands. Repetitions are allowed.",
+      "id": "allowed-summands",
+      "lean_fragment": "∀ m₁ m₂ : Multiset ℕ,\n      m₁.card = r → m₂.card = r →\n      (∀ x ∈ m₁, x ∈ A) → (∀ x ∈ m₂, x ∈ A) →\n      m₁.sum = m₂.sum → m₁ = m₂",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F_r(N)$ be the maximum size of such an $A$.",
+      "id": "extremal-maximum",
+      "lean_fragment": "candidates.sup card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\displaystyle\\lim_{N\\to\\infty}\\frac{F_r(N)}{N^{1/r}}=1$",
+      "id": "normalized-limit",
+      "lean_fragment": "(fun N ↦ (erdos241MaxSize N r : ℝ)) ~[atTop] (fun N ↦ (N : ℝ) ^ ((1 : ℝ) / r))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3e06c512fd498de1f6a170c0f874db0305b19dc6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the interval extremum as a finite maximum. It tests equality of representations as multisets, so repeated summands are allowed, and expresses the conjectured limit as asymptotic equivalence for every fixed order.",
+      "credit": "R. C. Bose and S. Chowla formulated the general conjecture and proved the asymptotic lower bound. Paul Erdős and Pál Turán proved the order-two upper bound and conjectured the order-two limit. S. Chowla proved that limit using corollaries of constructions by James Singer and R. C. Bose. Erdős also records Bose’s earlier order-three question. Ben Green and Ethan Patrick White established successive partial upper bounds for orders three and four.",
+      "motivation": "The maximum size of a higher-order Sidon set measures how densely one can choose integers from an interval while retaining unique sums up to order of the summands. The conjecture asks whether the leading constant is one for each fixed order.",
+      "statement": "Is it true that for every fixed integer $r\\ge2$, $\\displaystyle\\lim_{N\\to\\infty}\\frac{F_r(N)}{N^{1/r}}=1$?",
+      "title": "Bose–Chowla conjecture on the maximum size of higher-order Sidon sets"
+    },
+    "zh": {
+      "contribution": "Lean 对每个有限区间直接取合格子集的最大基数，以多重集表达允许重复的加数，并用渐近等价表述每个固定阶数的猜想。",
+      "credit": "R. C. Bose 与 S. Chowla 提出一般猜想并证明渐近下界。Paul Erdős 与 Pál Turán 证明二阶渐近上界并猜测二阶极限，S. Chowla 利用源于 James Singer 与 R. C. Bose 构造的推论证明了该极限。Erdős 也记载了 Bose 先前提出的三阶问题。Ben Green 与 Ethan Patrick White 先后改进三阶和四阶的部分上界。",
+      "motivation": "高阶 Sidon 集的最大基数衡量在一段整数中能选出多少元素，同时使固定项数的和唯一确定加数的多重集。猜想问每个固定阶数的首项常数是否为一。",
+      "statement": "对每个固定整数 $r\\ge2$，是否有 $\\displaystyle\\lim_{N\\to\\infty}\\frac{F_r(N)}{N^{1/r}}=1$？",
+      "title": "Bose–Chowla 关于高阶 Sidon 集最大基数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-061355-E1E8-BoseChowlaSidonExtremalAsymptotic",
+  "review_scope": {
+    "boundary_cases": "N 等于零只给自然数上的全定义增加一个初值。取实数端点的整数部分保持候选集合，且不影响归一化极限。二阶作为已知特例保留。",
+    "correspondence": {
+      "conclusion": "固定阶数后，最大基数与 N 的实数 1/r 次幂渐近等价，即两者之商随 N 趋于无穷而趋于一。",
+      "correspondence": "两种题面和假设与管理回读逐行相符。两种语言各有九处公式，KaTeX 0.19.1 全部输出 HTML 和 MathML。渲染保留了阶数不等式、闭区间端点、下标、分数、分母指数及极限方向。",
+      "definitions": "第 144 页的递增序列和非降下标组对应 Lean 的有限区间子集及可重复取项的加数多重集。极值函数由合格子集的最大基数给出。",
+      "hypotheses": "中英文假设均指定阶数至少为二、端点为正整数、加数个数恰为该阶，元素来自同一个子集，并允许重复。",
+      "reviewer": "site-review-EOTtqpHo1mKkKhgeqZszI1uVyvcaosB7xNudaIH4KZM",
+      "scope": "覆盖整条一般猜想。第 147 页已证明的下界使（4.7）在所有高阶成立与（4.8）等价。1961 年的 Erdős 记载只涉及 Bose 的三阶提问。",
+      "source_statement": "Bose 与 Chowla 在第 147 页写道 “We may conjecture that (4.7) remains true for r ≥ 3”，随后写出所有 r ≥ 2 的极限式（4.8）。冻结稿采用式（4.8）。"
+    },
+    "dependencies": "固定 Target.lean 只导入 Mathlib。题面审核依据冻结文件、原文和同版 KaTeX。Lean 准入由题仓 CI 验证。",
+    "domains": "阶数和区间端点在 Lean 中取自然数，候选为自然数的有限集合。归一化比较在实数中进行。",
+    "nonvacuity": "空集保证始终有候选。正端点时可取单元素集，且 {1,2,3} 的二阶表示出现 1+3=2+2，验证唯一性条件会筛掉具体候选。",
+    "preparer": "site-publication-3e06c512fd498de1f6a170c0f874db0305b19dc6",
+    "reviewer": "site-review-EOTtqpHo1mKkKhgeqZszI1uVyvcaosB7xNudaIH4KZM",
+    "source_sha256": "f39620d3699d7a16530bb2b6b2b884f812a53f85bbeb8d71e072909b56c8bade",
+    "target_digest": "84379f6f71b321ee0ae61d6d2fb347366bd747f7e2f4cbd80f9776551033d866"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. C. Bose",
+      "S. Chowla"
+    ],
+    "locator": "Section 4, printed p. 147, equations (4.7)–(4.8) and the intervening conjecture.",
+    "path": "README.md",
+    "prior_credit": "Bose and Chowla proved the lower bound for every fixed order. Erdős and Turán proved the asymptotic upper bound for order two and conjectured the limit. Chowla proved the order-two limit using corollaries of the constructions of Singer and Bose. Ben Green obtained upper bounds for the third- and fourth-order normalized extrema. Ethan Patrick White improved these partial upper bounds. Their estimates remain above one.",
+    "revision": "3e06c512fd498de1f6a170c0f874db0305b19dc6",
+    "sha256": "f39620d3699d7a16530bb2b6b2b884f812a53f85bbeb8d71e072909b56c8bade"
+  },
+  "source_digest": "f39620d3699d7a16530bb2b6b2b884f812a53f85bbeb8d71e072909b56c8bade",
+  "sources": {
+    "README.md": {
+      "sha256": "f39620d3699d7a16530bb2b6b2b884f812a53f85bbeb8d71e072909b56c8bade"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Finset\nopen scoped Asymptotics\n\n/- The definition of the extremal function is adapted from Erdos241.f in\nFormal Conjectures revision 9bc65daced6ad17f08f3fada894af359ce75c38b.\nCopyright 2026 The Formal Conjectures Authors. Licensed under Apache-2.0.\nhttps://www.apache.org/licenses/LICENSE-2.0 -/\nnoncomputable def erdos241MaxSize (N r : ℕ) : ℕ :=\n  open scoped Classical in\n  let candidates := (Icc 1 N).powerset.filter (fun A ↦\n    ∀ m₁ m₂ : Multiset ℕ,\n      m₁.card = r → m₂.card = r →\n      (∀ x ∈ m₁, x ∈ A) → (∀ x ∈ m₂, x ∈ A) →\n      m₁.sum = m₂.sum → m₁ = m₂)\n  candidates.sup card\n\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, r ≥ 2 →\n    (fun N ↦ (erdos241MaxSize N r : ℝ)) ~[atTop] (fun N ↦ (N : ℝ) ^ ((1 : ℝ) / r))\n",
+    "state": "preparing",
+    "target_digest": "84379f6f71b321ee0ae61d6d2fb347366bd747f7e2f4cbd80f9776551033d866"
+  },
+  "target_id": "proposition"
+}
