@@ -15,15 +15,15 @@
       "state": "preparing",
       "target_digest": "84379f6f71b321ee0ae61d6d2fb347366bd747f7e2f4cbd80f9776551033d866",
       "source": {
-        "revision": "2f62919e51c709a804445a050143a59f51d21c9a",
+        "revision": "3e06c512fd498de1f6a170c0f874db0305b19dc6",
         "path": "README.md",
-        "sha256": "431050cb8f452cc43e51a2fca17e2989960992cd52427259b2ae193da3203193",
+        "sha256": "f39620d3699d7a16530bb2b6b2b884f812a53f85bbeb8d71e072909b56c8bade",
         "authors": [
           "R. C. Bose",
           "S. Chowla"
         ],
         "locator": "Section 4, printed p. 147, equations (4.7)–(4.8) and the intervening conjecture.",
-        "prior_credit": "Bose and Chowla proved the lower bound for every fixed order. Erdős and Turán and the constructions of Singer and Chowla settle the order-two case. Ben Green obtained upper bounds for the third- and fourth-order normalized extrema. Ethan Patrick White improved these partial upper bounds. Their estimates remain above one."
+        "prior_credit": "Bose and Chowla proved the lower bound for every fixed order. Erdős and Turán proved the asymptotic upper bound for order two and conjectured the limit. Chowla proved the order-two limit using corollaries of the constructions of Singer and Bose. Ben Green obtained upper bounds for the third- and fourth-order normalized extrema. Ethan Patrick White improved these partial upper bounds. Their estimates remain above one."
       },
       "reading": {
         "en": {
