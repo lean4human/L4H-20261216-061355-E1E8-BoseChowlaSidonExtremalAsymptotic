@@ -18,9 +18,9 @@ Authors: R. C. Bose, S. Chowla
 
 Location: Section 4, printed p. 147, equations (4.7)–(4.8) and the intervening conjecture.
 
-Bose and Chowla proved the lower bound for every fixed order. Erdős and Turán and the constructions of Singer and Chowla settle the order-two case.
+Bose and Chowla proved the lower bound for every fixed order. Erdős and Turán and the constructions of Singer and Chowla settle the order-two case. Ben Green obtained upper bounds for the third- and fourth-order normalized extrema. Ethan Patrick White improved these partial upper bounds. Their estimates remain above one.
 
-Previous manuscript commit: `2dc3e5f6305f1a07f47983eaeaae146fb5d7a454`
+Previous manuscript commit: `636af378d048545fcbac08b29a55798dd2ce1d7a`
 
 ## 中文题名
 
